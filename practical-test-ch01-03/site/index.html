@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sự kiện – EduHub Web</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Đầu trang -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">EduHub Web</a>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="index.html" aria-current="page">Sự kiện</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="container">
+    <h1>Sự kiện sắp diễn ra</h1>
+
+    <!-- Form tìm kiếm -->
+    <form id="search-form" class="search-form">
+      <label for="keyword">Tìm sự kiện...</label>
+      <input type="search" id="keyword" name="keyword" placeholder="Tìm sự kiện..." />
+      <button type="submit">Tìm</button>
+    </form>
+
+    <!-- Trạng thái -->
+    <p id="status"></p>
+
+    <!-- Danh sách sự kiện (tĩnh – 2 card mẫu theo đề) -->
+    <div id="event-list">
+
+      <!-- Card 1: Workshop Git & GitHub -->
+      <article class="event-card">
+        <img src="img/event.svg" alt="Ảnh sự kiện Workshop Git &amp; GitHub cho tân sinh viên" />
+        <div class="card-body">
+          <h2 class="card-title">
+            <a href="event-detail.html?id=22222222-0000-0000-0000-000000000001">
+              Workshop Git &amp; GitHub cho tân sinh viên
+            </a>
+          </h2>
+          <p class="card-time">
+            <time datetime="2026-09-12T08:00+07:00">08:00 12/09/2026</time>
+          </p>
+          <p class="card-location">Phòng máy A3.201</p>
+          <p class="card-seats">Còn 12/40 chỗ</p>
+        </div>
+      </article>
+
+      <!-- Card 2: Hackathon EduHub 24 giờ (hết chỗ) -->
+      <article class="event-card event-card--full">
+        <img src="img/event.svg" alt="Ảnh sự kiện Hackathon EduHub 24 giờ" />
+        <div class="card-body">
+          <h2 class="card-title">
+            <a href="event-detail.html?id=22222222-0000-0000-0000-000000000002">
+              Hackathon EduHub 24 giờ
+            </a>
+          </h2>
+          <p class="card-time">
+            <time datetime="2026-12-19T08:00+07:00">08:00 19/12/2026</time>
+          </p>
+          <p class="card-location">Phòng máy A3.205</p>
+          <p class="card-seats">
+            <span class="badge-full">Hết chỗ</span>
+          </p>
+        </div>
+      </article>
+
+    </div><!-- /#event-list -->
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 EduHub Web</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

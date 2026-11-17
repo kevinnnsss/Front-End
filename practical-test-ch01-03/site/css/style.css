@@ -1,0 +1,268 @@
+/* =============================================
+   Câu 1b – css/style.css
+   ============================================= */
+
+/* --- Biến toàn cục --- */
+:root {
+  --color-primary:   #006CB4;
+  --color-warning:   #E40C24;
+  --color-bg:        #f5f7fa;
+  --color-surface:   #ffffff;
+  --color-text:      #1a1a1a;
+  --color-muted:     #555555;
+  --color-border:    #d0d7de;
+
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+
+  --radius:    0.5rem;
+  --max-width: 1200px;
+}
+
+/* --- Reset & box-sizing --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- Container --- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+/* =============================================
+   HEADER – Flexbox: logo trái, nav phải
+   ============================================= */
+.site-header {
+  background-color: var(--color-primary);
+  color: #fff;
+  padding-block: var(--space-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+.logo:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  color: #fff;
+  font-size: 0.95rem;
+}
+.nav-list a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* =============================================
+   MAIN
+   ============================================= */
+main.container {
+  padding-block: var(--space-xl);
+}
+
+main h1 {
+  font-size: 1.75rem;
+  margin-bottom: var(--space-lg);
+  color: var(--color-primary);
+}
+
+/* --- Form tìm kiếm --- */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.search-form label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.search-form input[type="search"] {
+  flex: 1;
+  min-width: 200px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+.search-form input[type="search"]:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.search-form button {
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.search-form button:hover {
+  opacity: 0.85;
+}
+
+/* --- Status --- */
+#status {
+  min-height: 1.5em;
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* =============================================
+   EVENT LIST – Grid mobile-first
+   ============================================= */
+#event-list {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;           /* mobile: 1 cột */
+}
+
+@media (min-width: 768px) {
+  #event-list {
+    grid-template-columns: repeat(2, 1fr);  /* tablet: 2 cột */
+  }
+}
+
+@media (min-width: 1200px) {
+  #event-list {
+    grid-template-columns: repeat(3, 1fr);  /* desktop: 3 cột */
+  }
+}
+
+/* =============================================
+   CARD sự kiện
+   ============================================= */
+.event-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+.event-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Ảnh không tràn card */
+.event-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-title a {
+  color: var(--color-text);
+}
+.card-title a:hover {
+  color: var(--color-primary);
+}
+
+.card-time,
+.card-location {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.card-seats {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-top: auto;
+}
+
+/* Nhãn "Hết chỗ": chữ trắng, nền màu cảnh báo */
+.badge-full {
+  display: inline-block;
+  background-color: var(--color-warning);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.site-footer {
+  background-color: var(--color-primary);
+  color: #fff;
+  text-align: center;
+  padding-block: var(--space-md);
+  margin-top: var(--space-xl);
+  font-size: 0.875rem;
+}
